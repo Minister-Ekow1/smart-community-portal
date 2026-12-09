@@ -23,12 +23,16 @@ async function getCsrfToken(): Promise<string> {
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (!apiBaseUrl) throw new ApiError('The municipal service is not connected.', 503);
     const method = (init.method ?? 'GET').toUpperCase();
-    const csrfHeaders = ['GET', 'HEAD', 'OPTIONS'].includes(method) ? {} : { 'X-CSRFToken': await getCsrfToken() };
+    const headers = new Headers(init.headers);
+    headers.set('Accept', 'application/json');
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+        headers.set('X-CSRFToken', await getCsrfToken());
+    }
 
     const response = await fetch(`${apiBaseUrl}${path}`, {
         ...init,
         credentials: 'include',
-        headers: { Accept: 'application/json', ...csrfHeaders, ...init.headers },
+        headers,
     });
     const body = response.status === 204 ? undefined : await response.json().catch(() => undefined);
 

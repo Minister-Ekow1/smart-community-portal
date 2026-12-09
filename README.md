@@ -1,6 +1,6 @@
 # Smart Community Portal
 
-The portal frontend is now a Vite + React + TypeScript application styled with Tailwind CSS. The original static pages and assets are retained while the React app becomes the active entry point.
+The portal frontend is a Vite + React + TypeScript application styled with Tailwind CSS. The React application is the active frontend, with a Django REST API backend.
 
 ## Frontend
 
