@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --primary: #175c4c;
+    --primary-deep: #173c39;
+    --gold: #b97918;
+    --surface: #f7f8f3;
+    --border: #dce5da;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--primary-deep);
+    background: var(--surface);
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background:
+        radial-gradient(circle at top, rgba(244, 185, 66, 0.09), transparent 18%),
+        #f7f8f3;
+    color: #173c39;
+}
+
+html.dark body {
+    background:
+        radial-gradient(circle at top, rgba(244, 185, 66, 0.08), transparent 18%),
+        #102321;
+    color-scheme: dark;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+/* Shared page rhythm keeps every route aligned with the original portal grid. */
+.page-shell {
+    min-height: 620px;
+}
+
+.page-heading {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+}
+
+.dark .page-heading {
+    border-color: #2d4942;
+}
+
+.page-content {
+    padding-top: 2.5rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.03em;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    transition: 180ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 3px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #82958d;
+}
+
+::selection {
+    background: #f4b942;
+    color: #173c39;
+}
